@@ -1,0 +1,5 @@
+Problems faced while making app:
+
+Delete:
+1st thought of making a form taking ID as input and deleting that ID -- less user friendly
+thinking of adding small delete button beside each row -- more user friendly
