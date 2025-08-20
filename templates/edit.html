@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Edit Expense</h1>
+
+        <div class="form-container">
+            <!-- The form posts to the update_expense route, passing the expense's ID -->
+            <form action="{{ url_for('update_expense', id=expense['id']) }}" method="post">
+                <div class="form-grid">
+                    <!-- Date Input -->
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <!-- Pre-fill the value with the existing expense data -->
+                        <input type="date" name="date" id="date" class="form-input" value="{{ expense['date'] }}" required>
+                    </div>
+                    <!-- Category Select -->
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select name="category" id="category" class="form-select" required>
+                            <!-- Loop through categories and mark the current one as selected -->
+                            {% for cat in ['Food', 'Transport', 'Bills', 'Entertainment', 'Shopping', 'Health', 'Other'] %}
+                                <option value="{{ cat }}" {% if cat == expense['category'] %}selected{% endif %}>{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <!-- Amount Input -->
+                    <div class="form-group col-span-2">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" name="amount" id="amount" step="0.01" min="0" class="form-input" value="{{ expense['amount'] }}" required>
+                    </div>
+                    <!-- Description Textarea -->
+                    <div class="form-group col-span-2">
+                        <label for="description">Description</label>
+                        <textarea name="description" id="description" rows="3" class="form-textarea">{{ expense['description'] }}</textarea>
+                    </div>
+                </div>
+                <!-- Submit and Cancel Buttons -->
+                <div class="form-actions">
+                    <a href="{{ url_for('index') }}" class="btn-cancel">Cancel</a>
+                    <button type="submit" class="btn-submit">
+                        Update Expense
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
